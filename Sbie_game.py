@@ -1,3 +1,51 @@
+"""
+SBIE GAMES - Sky Hangman (Ελληνική Κρεμάλα)
+============================================
+
+A professional Greek Hangman game with beautiful sky graphics.
+
+FEATURES:
+---------
+BASIC Level:
+  ✓ Random word selection
+  ✓ Display word as underscores
+  ✓ Greek alphabet keyboard input
+  ✓ Win/Loss detection
+  ✓ Duplicate letter checking
+  ✓ Wrong letters display
+
+PRO Level:
+  ✓ Main menu (ENTER/ESC)
+  ✓ External words file (words.txt)
+  ✓ Hangman drawing with pygame
+  ✓ Difficulty levels (Easy/Medium/Hard)
+  ✓ Score tracking system
+  ✓ Hint system (H key)
+  ✓ Mouse click support
+  ✓ Beautiful animated graphics
+  ✓ 100+ Greek words in 10 categories
+
+CONTROLS:
+---------
+Menu:
+  - ENTER/SPACE: Start game
+  - ESC: Exit
+  - Click: Select difficulty
+
+Game:
+  - Type Greek letters (Α-Ω)
+  - Click letters on screen
+  - H: Use hint (-1 mistake penalty)
+  - ESC: Return to menu
+
+Requirements:
+  - Python 3.6+
+  - Pygame 2.0+
+
+Author: SBIE GAMES
+Version: 2.0 Professional
+"""
+
 import pygame
 import random
 import sys
@@ -34,90 +82,65 @@ GREEK_ALPHABET = [
     "Τ", "Υ", "Φ", "Χ", "Ψ", "Ω"
 ]
 
-# Greek words with categories and difficulty (no accents to keep it simple)
-WORDS = [
-    # Σχολείο (School)
-    {"word": "ΣΧΟΛΕΙΟ", "category": "Σχολείο", "difficulty": "easy"},
-    {"word": "ΜΑΘΗΤΗΣ", "category": "Σχολείο", "difficulty": "easy"},
-    {"word": "ΒΙΒΛΙΟ", "category": "Σχολείο", "difficulty": "easy"},
-    {"word": "ΚΑΘΗΓΗΤΗΣ", "category": "Σχολείο", "difficulty": "medium"},
-    {"word": "ΜΟΛΥΒΙ", "category": "Σχολείο", "difficulty": "easy"},
-    {"word": "ΤΕΤΡΑΔΙΟ", "category": "Σχολείο", "difficulty": "medium"},
-    {"word": "ΠΙΝΑΚΑΣ", "category": "Σχολείο", "difficulty": "easy"},
+# ------------------ WORD LOADING ------------------
+def load_words_from_file(filename="words.txt"):
+    """Load words from external file with fallback to default words"""
+    words = []
+    try:
+        import os
+        # Get the directory where the script is located
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        filepath = os.path.join(script_dir, filename)
 
-    # Τεχνολογία (Technology)
-    {"word": "ΥΠΟΛΟΓΙΣΤΗΣ", "category": "Τεχνολογία", "difficulty": "hard"},
-    {"word": "ΠΡΟΓΡΑΜΜΑ", "category": "Τεχνολογία", "difficulty": "medium"},
-    {"word": "ΔΙΑΔΙΚΤΥΟ", "category": "Τεχνολογία", "difficulty": "hard"},
-    {"word": "ΙΣΤΟΣΕΛΙΔΑ", "category": "Τεχνολογία", "difficulty": "hard"},
-    {"word": "ΚΙΝΗΤΟ", "category": "Τεχνολογία", "difficulty": "easy"},
-    {"word": "TABLET", "category": "Τεχνολογία", "difficulty": "easy"},
-    {"word": "ΨΗΦΙΑΚΟΣ", "category": "Τεχνολογία", "difficulty": "medium"},
+        with open(filepath, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                # Skip comments and empty lines
+                if not line or line.startswith('#'):
+                    continue
 
-    # Φύση (Nature)
-    {"word": "ΘΑΛΑΣΣΑ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΟΥΡΑΝΟΣ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΣΥΝΝΕΦΟ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΒΟΥΝΟ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΠΟΤΑΜΙ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΔΑΣΟΣ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΛΟΥΛΟΥΔΙ", "category": "Φύση", "difficulty": "medium"},
-    {"word": "ΠΕΤΑΛΟΥΔΑ", "category": "Φύση", "difficulty": "medium"},
-    {"word": "ΗΛΙΟΣ", "category": "Φύση", "difficulty": "easy"},
-    {"word": "ΦΕΓΓΑΡΙ", "category": "Φύση", "difficulty": "easy"},
+                # Parse CSV format: word,category,difficulty
+                parts = line.split(',')
+                if len(parts) == 3:
+                    word, category, difficulty = parts
+                    words.append({
+                        "word": word.strip().upper(),
+                        "category": category.strip(),
+                        "difficulty": difficulty.strip().lower()
+                    })
 
-    # Χώρες/Πόλεις (Countries/Cities)
-    {"word": "ΕΛΛΑΔΑ", "category": "Χώρα", "difficulty": "easy"},
-    {"word": "ΑΘΗΝΑ", "category": "Πόλη", "difficulty": "easy"},
-    {"word": "ΘΕΣΣΑΛΟΝΙΚΗ", "category": "Πόλη", "difficulty": "hard"},
-    {"word": "ΚΡΗΤΗ", "category": "Νησί", "difficulty": "easy"},
-    {"word": "ΡΟΔΟΣ", "category": "Νησί", "difficulty": "easy"},
-    {"word": "ΚΥΠΡΟΣ", "category": "Χώρα", "difficulty": "easy"},
+        if words:
+            print(f"✓ Loaded {len(words)} words from {filename}")
+            return words
+        else:
+            print(f"⚠ No valid words found in {filename}, using defaults")
+            return get_default_words()
 
-    # Αθλητισμός (Sports)
-    {"word": "ΠΟΔΟΣΦΑΙΡΟ", "category": "Αθλητισμός", "difficulty": "hard"},
-    {"word": "ΜΠΑΣΚΕΤ", "category": "Αθλητισμός", "difficulty": "easy"},
-    {"word": "ΚΟΛΥΜΒΗΣΗ", "category": "Αθλητισμός", "difficulty": "medium"},
-    {"word": "ΤΕΝΙΣ", "category": "Αθλητισμός", "difficulty": "easy"},
-    {"word": "ΒΟΛΕΪ", "category": "Αθλητισμός", "difficulty": "easy"},
-    {"word": "ΓΥΜΝΑΣΤΗΡΙΟ", "category": "Αθλητισμός", "difficulty": "hard"},
+    except FileNotFoundError:
+        print(f"⚠ File {filename} not found, using default words")
+        return get_default_words()
+    except Exception as e:
+        print(f"⚠ Error loading {filename}: {e}, using default words")
+        return get_default_words()
 
-    # Καθημερινά (Daily Life)
-    {"word": "ΤΡΑΠΕΖΑ", "category": "Καθημερινά", "difficulty": "easy"},
-    {"word": "ΣΠΙΤΙ", "category": "Καθημερινά", "difficulty": "easy"},
-    {"word": "ΟΙΚΟΓΕΝΕΙΑ", "category": "Καθημερινά", "difficulty": "medium"},
-    {"word": "ΦΑΓΗΤΟ", "category": "Καθημερινά", "difficulty": "easy"},
-    {"word": "ΝΕΡΟ", "category": "Καθημερινά", "difficulty": "easy"},
-    {"word": "ΨΩΜΙ", "category": "Καθημερινά", "difficulty": "easy"},
-    {"word": "ΚΑΦΕΣ", "category": "Καθημερινά", "difficulty": "easy"},
-    {"word": "ΕΣΤΙΑΤΟΡΙΟ", "category": "Καθημερινά", "difficulty": "hard"},
+def get_default_words():
+    """Fallback default words if file loading fails"""
+    return [
+        # Βασικές λέξεις (Basic words)
+        {"word": "ΣΧΟΛΕΙΟ", "category": "Σχολείο", "difficulty": "easy"},
+        {"word": "ΒΙΒΛΙΟ", "category": "Σχολείο", "difficulty": "easy"},
+        {"word": "ΘΑΛΑΣΣΑ", "category": "Φύση", "difficulty": "easy"},
+        {"word": "ΟΥΡΑΝΟΣ", "category": "Φύση", "difficulty": "easy"},
+        {"word": "ΕΛΛΑΔΑ", "category": "Χώρα", "difficulty": "easy"},
+        {"word": "ΑΘΗΝΑ", "category": "Πόλη", "difficulty": "easy"},
+        {"word": "ΜΠΑΣΚΕΤ", "category": "Αθλητισμός", "difficulty": "easy"},
+        {"word": "ΣΠΙΤΙ", "category": "Καθημερινά", "difficulty": "easy"},
+        {"word": "ΤΡΕΝΟ", "category": "Μεταφορές", "difficulty": "easy"},
+        {"word": "ΣΚΥΛΟΣ", "category": "Ζώα", "difficulty": "easy"},
+    ]
 
-    # Μεταφορές (Transportation)
-    {"word": "ΑΕΡΟΠΛΑΝΟ", "category": "Μεταφορές", "difficulty": "medium"},
-    {"word": "ΑΥΤΟΚΙΝΗΤΟ", "category": "Μεταφορές", "difficulty": "hard"},
-    {"word": "ΛΕΩΦΟΡΕΙΟ", "category": "Μεταφορές", "difficulty": "medium"},
-    {"word": "ΤΡΕΝΟ", "category": "Μεταφορές", "difficulty": "easy"},
-    {"word": "ΠΛΟΙΟ", "category": "Μεταφορές", "difficulty": "easy"},
-    {"word": "ΠΟΔΗΛΑΤΟ", "category": "Μεταφορές", "difficulty": "medium"},
-    {"word": "ΜΕΤΡΟ", "category": "Μεταφορές", "difficulty": "easy"},
-
-    # Ζώα (Animals)
-    {"word": "ΣΚΥΛΟΣ", "category": "Ζώα", "difficulty": "easy"},
-    {"word": "ΓΑΤΑ", "category": "Ζώα", "difficulty": "easy"},
-    {"word": "ΨΑΡΙ", "category": "Ζώα", "difficulty": "easy"},
-    {"word": "ΠΟΥΛΙ", "category": "Ζώα", "difficulty": "easy"},
-    {"word": "ΛΕΟΝΤAΡΙ", "category": "Ζώα", "difficulty": "medium"},
-    {"word": "ΕΛΕΦΑΝΤΑΣ", "category": "Ζώα", "difficulty": "hard"},
-    {"word": "ΔΕΛΦΙΝΙ", "category": "Ζώα", "difficulty": "easy"},
-
-    # Χρώματα (Colors)
-    {"word": "ΚΟΚΚΙΝΟ", "category": "Χρώμα", "difficulty": "easy"},
-    {"word": "ΜΠΛΕ", "category": "Χρώμα", "difficulty": "easy"},
-    {"word": "ΠΡΑΣΙΝΟ", "category": "Χρώμα", "difficulty": "easy"},
-    {"word": "ΚΙΤΡΙΝΟ", "category": "Χρώμα", "difficulty": "easy"},
-    {"word": "ΑΣΠΡΟ", "category": "Χρώμα", "difficulty": "easy"},
-    {"word": "ΜΑΥΡΟ", "category": "Χρώμα", "difficulty": "easy"},
-]
+# Load words from file
+WORDS = load_words_from_file()
 
 # ------------------ INIT ------------------
 pygame.init()
@@ -497,7 +520,7 @@ def draw_game_over_panel():
         hint_rect = hint_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 140))
         screen.blit(hint_surf, hint_rect)
 
-    restart_text = "ENTER: Ξαναπαίξε | M: Μενού"
+    restart_text = "ENTER: Ξαναπαίξε | ESC/M: Μενού"
     restart_surf = small_font.render(restart_text, True, LIGHT_BLUE)
     restart_rect = restart_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 175))
     screen.blit(restart_surf, restart_rect)
@@ -551,7 +574,7 @@ def draw_menu():
         diff_buttons.append((diff_key, btn))
 
     # Score display
-    stats_y = panel_rect.bottom - 90
+    stats_y = panel_rect.bottom - 110
     total_games = score['wins'] + score['losses']
     win_rate = (score['wins'] / total_games * 100) if total_games > 0 else 0
 
@@ -564,6 +587,12 @@ def draw_menu():
         stats_surf = small_font.render(line, True, LIGHT_BLUE)
         stats_rect = stats_surf.get_rect(center=(panel_rect.centerx, stats_y + i * 30))
         screen.blit(stats_surf, stats_rect)
+
+    # Instructions
+    instr_text = "ENTER: Παίξε | ESC: Έξοδος"
+    instr_surf = info_font.render(instr_text, True, WHITE)
+    instr_rect = instr_surf.get_rect(center=(panel_rect.centerx, panel_rect.bottom - 25))
+    screen.blit(instr_surf, instr_rect)
 
     return diff_buttons
 
@@ -631,11 +660,20 @@ while running:
 
         if event.type == pygame.KEYDOWN:
             if game_state == STATE_MENU:
-                # Start game with any key press in menu
-                if event.key in [pygame.K_RETURN, pygame.K_SPACE]:
+                # ESC to exit game
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+                    continue
+                # Start game with ENTER or SPACE
+                elif event.key in [pygame.K_RETURN, pygame.K_SPACE]:
                     word, category, difficulty, correct_letters, wrong_letters, wrong_guesses, game_over, player_won, hints_used = reset_game()
 
             elif game_state == STATE_PLAYING:
+                # ESC to return to menu
+                if event.key == pygame.K_ESCAPE:
+                    game_state = STATE_MENU
+                    continue
+
                 if game_over:
                     if event.key == pygame.K_RETURN:
                         word, category, difficulty, correct_letters, wrong_letters, wrong_guesses, game_over, player_won, hints_used = reset_game()
