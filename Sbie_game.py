@@ -289,9 +289,15 @@ def draw_title_bar():
     title_rect = title_surface.get_rect(midleft=(40 + title_surface.get_width() // 2, 45))
     screen.blit(title_surface, title_rect)
 
-    subtitle = info_font.render("Sky Hangman - Μάντεψε τη λέξη πριν χαθούν οι προσπάθειες!", True, LIGHT_BLUE)
+    subtitle = info_font.render("Sky Hangman", True, LIGHT_BLUE)
     subtitle_rect = subtitle.get_rect(midleft=(title_rect.right + 20, 48))
     screen.blit(subtitle, subtitle_rect)
+
+    # Score display in top right
+    score_text = f"Νίκες: {score['wins']} | Σειρά: {score['current_streak']}"
+    score_surf = small_font.render(score_text, True, WHITE)
+    score_rect = score_surf.get_rect(midright=(WIDTH - 30, 45))
+    screen.blit(score_surf, score_rect)
 
 def draw_hangman(base_x, base_y, wrong):
     """
@@ -333,31 +339,31 @@ def draw_hangman(base_x, base_y, wrong):
         pygame.draw.line(screen, WHITE, body_end, leg_right_end, 4)
 
 def draw_status_panel():
-    panel_rect = pygame.Rect(40, 100, 290, 200)
-    draw_panel(panel_rect, (0, 0, 0, 0), border_color=LIGHT_BLUE)
+    panel_rect = pygame.Rect(40, 110, 290, 210)
+    draw_panel(panel_rect, (0, 0, 0, 50), border_color=LIGHT_BLUE)
 
     # Category
-    cat_label = info_font.render("Κατηγορία:", True, LIGHT_BLUE)
-    screen.blit(cat_label, (panel_rect.x + 18, panel_rect.y + 20))
+    cat_label = small_font.render("Κατηγορία:", True, LIGHT_BLUE)
+    screen.blit(cat_label, (panel_rect.x + 18, panel_rect.y + 18))
     cat_value = info_font.render(category, True, WHITE)
-    screen.blit(cat_value, (panel_rect.x + 120, panel_rect.y + 20))
+    screen.blit(cat_value, (panel_rect.x + 18, panel_rect.y + 45))
 
     # Difficulty
-    diff_text = f"Δυσκολία: {difficulty}"
+    diff_text = f"Δυσκολία: {difficulty.upper()}"
     diff_surf = small_font.render(diff_text, True, GRAY)
-    screen.blit(diff_surf, (panel_rect.x + 18, panel_rect.y + 50))
+    screen.blit(diff_surf, (panel_rect.x + 18, panel_rect.y + 80))
 
     # Attempts
     attempts_text = f"Λάθη: {wrong_guesses} / {MAX_WRONG}"
-    attempts_color = RED if wrong_guesses >= MAX_WRONG - 1 else LIGHT_BLUE
+    attempts_color = RED if wrong_guesses >= MAX_WRONG - 1 else WHITE
     attempts_surf = info_font.render(attempts_text, True, attempts_color)
-    screen.blit(attempts_surf, (panel_rect.x + 18, panel_rect.y + 75))
+    screen.blit(attempts_surf, (panel_rect.x + 18, panel_rect.y + 105))
 
     # Small bar for remaining attempts
     bar_x = panel_rect.x + 18
-    bar_y = panel_rect.y + 110
+    bar_y = panel_rect.y + 140
     bar_w = panel_rect.width - 36
-    bar_h = 18
+    bar_h = 20
     draw_panel(pygame.Rect(bar_x, bar_y, bar_w, bar_h), DARK_GRAY, border_color=None, radius=10)
     remaining_ratio = max(0, (MAX_WRONG - wrong_guesses) / MAX_WRONG)
     inner_w = int(bar_w * remaining_ratio)
@@ -367,7 +373,7 @@ def draw_status_panel():
 
     # Hint button
     if not game_over:
-        hint_btn_rect = pygame.Rect(panel_rect.x + 18, panel_rect.y + 145, panel_rect.width - 36, 40)
+        hint_btn_rect = pygame.Rect(panel_rect.x + 18, panel_rect.y + 170, panel_rect.width - 36, 35)
         can_use_hint = wrong_guesses + HINT_PENALTY < MAX_WRONG and any(ch.isalpha() and ch not in correct_letters for ch in word)
         btn_color = MID_BLUE if can_use_hint else DARK_GRAY
         draw_panel(hint_btn_rect, btn_color, border_color=WHITE, radius=10)
@@ -379,33 +385,47 @@ def draw_status_panel():
     return None
 
 def draw_word_panel():
-    panel_rect = pygame.Rect(330, 120, WIDTH - 370, 180)
-    draw_panel(panel_rect, (0, 0, 0, 40), border_color=LIGHT_BLUE)
+    panel_rect = pygame.Rect(350, 110, WIDTH - 390, 200)
+    draw_panel(panel_rect, (0, 0, 0, 50), border_color=LIGHT_BLUE)
 
-    # Word
+    # Word - scale font size based on word length
     reveal_all = game_over
     display_word = render_word(word, correct_letters, reveal_all=reveal_all)
-    word_surface = word_font.render(display_word, True, WHITE)
+
+    # Dynamically adjust font size for long words
+    test_surface = word_font.render(display_word, True, WHITE)
+    if test_surface.get_width() > panel_rect.width - 40:
+        # Use smaller font for long words
+        scaled_font = load_font("Arial", 48, bold=True)
+        word_surface = scaled_font.render(display_word, True, WHITE)
+        # If still too big, scale down more
+        if word_surface.get_width() > panel_rect.width - 40:
+            scaled_font = load_font("Arial", 36, bold=True)
+            word_surface = scaled_font.render(display_word, True, WHITE)
+    else:
+        word_surface = test_surface
+
     word_rect = word_surface.get_rect(center=(panel_rect.centerx, panel_rect.centery - 10))
     screen.blit(word_surface, word_rect)
 
     # Instructions
     if not game_over:
-        instr_text = "Πληκτρολόγησε ελληνικά γράμματα στο πληκτρολόγιο."
+        instr_text = "Πληκτρολόγησε γράμματα ή κάνε κλικ στα πλήκτρα"
         instr_surf = small_font.render(instr_text, True, LIGHT_BLUE)
         instr_rect = instr_surf.get_rect(center=(panel_rect.centerx, panel_rect.bottom - 25))
         screen.blit(instr_surf, instr_rect)
 
 def draw_keyboard_panel():
-    panel_rect = pygame.Rect(40, HEIGHT - 200, WIDTH - 80, 150)
-    draw_panel(panel_rect, (0, 0, 0, 40), border_color=LIGHT_BLUE)
+    panel_rect = pygame.Rect(40, HEIGHT - 195, WIDTH - 80, 145)
+    draw_panel(panel_rect, (0, 0, 0, 50), border_color=LIGHT_BLUE)
 
     # Draw Greek alphabet as on-screen keyboard
-    margin_x = panel_rect.x + 25
-    margin_y = panel_rect.y + 25
-    spacing_x = 44
-    spacing_y = 48
+    margin_x = panel_rect.x + 30
+    margin_y = panel_rect.y + 20
+    spacing_x = 45
+    spacing_y = 50
     letters_per_row = 12
+    button_size = 38
 
     for i, letter in enumerate(GREEK_ALPHABET):
         row = i // letters_per_row
@@ -413,8 +433,9 @@ def draw_keyboard_panel():
         x = margin_x + col * spacing_x
         y = margin_y + row * spacing_y
 
-        rect = pygame.Rect(x, y, 36, 36)
+        rect = pygame.Rect(x, y, button_size, button_size)
 
+        # Determine button state
         if letter in correct_letters:
             bg = GREEN
             fg = WHITE
@@ -425,12 +446,19 @@ def draw_keyboard_panel():
             bg = MID_BLUE
             fg = WHITE
 
-        pygame.draw.rect(screen, bg, rect, border_radius=10)
-        pygame.draw.rect(screen, WHITE, rect, width=1, border_radius=10)
+        # Draw button with better styling
+        pygame.draw.rect(screen, bg, rect, border_radius=8)
+        if letter not in correct_letters and letter not in wrong_letters:
+            # Add hover effect for unclicked letters
+            pygame.draw.rect(screen, WHITE, rect, width=2, border_radius=8)
+        else:
+            pygame.draw.rect(screen, (200, 200, 200), rect, width=1, border_radius=8)
 
         txt = keyboard_font.render(letter, True, fg)
         txt_rect = txt.get_rect(center=rect.center)
         screen.blit(txt, txt_rect)
+
+    return margin_x, margin_y, spacing_x, spacing_y, letters_per_row, button_size
 
 def draw_game_over_panel():
     if not game_over:
@@ -543,6 +571,7 @@ def draw_menu():
 running = True
 hint_btn_rect = None
 diff_buttons = []
+keyboard_layout = None
 
 while running:
     clock.tick(FPS)
@@ -561,48 +590,44 @@ while running:
                             selected_difficulty = diff_key
                             word, category, difficulty, correct_letters, wrong_letters, wrong_guesses, game_over, player_won, hints_used = reset_game()
 
-                elif game_state == STATE_PLAYING:
+                elif game_state == STATE_PLAYING and not game_over:
                     # Check hint button click
                     if hint_btn_rect and hint_btn_rect.collidepoint(mouse_pos):
-                        if not game_over:
-                            use_hint()
+                        use_hint()
 
-                    # Check keyboard letter clicks
-                    margin_x = 65
-                    margin_y = HEIGHT - 175
-                    spacing_x = 44
-                    spacing_y = 48
-                    letters_per_row = 12
+                    # Check keyboard letter clicks using layout from draw function
+                    if keyboard_layout:
+                        margin_x, margin_y, spacing_x, spacing_y, letters_per_row, button_size = keyboard_layout
 
-                    for i, letter in enumerate(GREEK_ALPHABET):
-                        if letter in correct_letters or letter in wrong_letters or game_over:
-                            continue
+                        for i, letter in enumerate(GREEK_ALPHABET):
+                            if letter in correct_letters or letter in wrong_letters:
+                                continue
 
-                        row = i // letters_per_row
-                        col = i % letters_per_row
-                        x = margin_x + col * spacing_x
-                        y = margin_y + row * spacing_y
-                        rect = pygame.Rect(x, y, 36, 36)
+                            row = i // letters_per_row
+                            col = i % letters_per_row
+                            x = margin_x + col * spacing_x
+                            y = margin_y + row * spacing_y
+                            rect = pygame.Rect(x, y, button_size, button_size)
 
-                        if rect.collidepoint(mouse_pos):
-                            if letter in word:
-                                correct_letters.add(letter)
-                                if check_win(word, correct_letters):
-                                    game_over = True
-                                    player_won = True
-                                    score["wins"] += 1
-                                    score["current_streak"] += 1
-                                    if score["current_streak"] > score["best_streak"]:
-                                        score["best_streak"] = score["current_streak"]
-                            else:
-                                wrong_letters.add(letter)
-                                wrong_guesses += 1
-                                if wrong_guesses >= MAX_WRONG:
-                                    game_over = True
-                                    player_won = False
-                                    score["losses"] += 1
-                                    score["current_streak"] = 0
-                            break
+                            if rect.collidepoint(mouse_pos):
+                                if letter in word:
+                                    correct_letters.add(letter)
+                                    if check_win(word, correct_letters):
+                                        game_over = True
+                                        player_won = True
+                                        score["wins"] += 1
+                                        score["current_streak"] += 1
+                                        if score["current_streak"] > score["best_streak"]:
+                                            score["best_streak"] = score["current_streak"]
+                                else:
+                                    wrong_letters.add(letter)
+                                    wrong_guesses += 1
+                                    if wrong_guesses >= MAX_WRONG:
+                                        game_over = True
+                                        player_won = False
+                                        score["losses"] += 1
+                                        score["current_streak"] = 0
+                                break
 
         if event.type == pygame.KEYDOWN:
             if game_state == STATE_MENU:
@@ -663,13 +688,13 @@ while running:
         draw_sky_background()
         draw_title_bar()
 
-        # Left: gallows
+        # Left: status panel and gallows
         hint_btn_rect = draw_status_panel()
-        draw_hangman(base_x=180, base_y=470, wrong=wrong_guesses)
+        draw_hangman(base_x=185, base_y=430, wrong=wrong_guesses)
 
         # Center/right: word + keyboard
         draw_word_panel()
-        draw_keyboard_panel()
+        keyboard_layout = draw_keyboard_panel()
         draw_game_over_panel()
 
     pygame.display.flip()
