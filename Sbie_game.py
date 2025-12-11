@@ -305,21 +305,21 @@ def draw_panel(rect, color_bg, border_color=None, radius=18, border_width=2):
         pygame.draw.rect(screen, border_color, rect, width=border_width, border_radius=radius)
 
 def draw_title_bar():
-    rect = pygame.Rect(0, 0, WIDTH, 90)
-    pygame.draw.rect(screen, (0, 0, 0, 50), rect)
+    rect = pygame.Rect(0, 0, WIDTH, 80)
+    pygame.draw.rect(screen, (0, 0, 0, 60), rect)
     # Logo / title
     title_surface = title_font.render("SBIE GAMES", True, WHITE)
-    title_rect = title_surface.get_rect(midleft=(40 + title_surface.get_width() // 2, 45))
+    title_rect = title_surface.get_rect(midleft=(30, 40))
     screen.blit(title_surface, title_rect)
 
     subtitle = info_font.render("Sky Hangman", True, LIGHT_BLUE)
-    subtitle_rect = subtitle.get_rect(midleft=(title_rect.right + 20, 48))
+    subtitle_rect = subtitle.get_rect(midleft=(title_rect.right + 15, 40))
     screen.blit(subtitle, subtitle_rect)
 
     # Score display in top right
     score_text = f"Νίκες: {score['wins']} | Σειρά: {score['current_streak']}"
     score_surf = small_font.render(score_text, True, WHITE)
-    score_rect = score_surf.get_rect(midright=(WIDTH - 30, 45))
+    score_rect = score_surf.get_rect(midright=(WIDTH - 20, 40))
     screen.blit(score_surf, score_rect)
 
 def draw_hangman(base_x, base_y, wrong):
@@ -362,54 +362,60 @@ def draw_hangman(base_x, base_y, wrong):
         pygame.draw.line(screen, WHITE, body_end, leg_right_end, 4)
 
 def draw_status_panel():
-    panel_rect = pygame.Rect(40, 110, 290, 210)
-    draw_panel(panel_rect, (0, 0, 0, 50), border_color=LIGHT_BLUE)
+    panel_rect = pygame.Rect(20, 95, 280, 155)
+    draw_panel(panel_rect, (0, 0, 0, 60), border_color=LIGHT_BLUE, border_width=3)
 
     # Category
     cat_label = small_font.render("Κατηγορία:", True, LIGHT_BLUE)
-    screen.blit(cat_label, (panel_rect.x + 18, panel_rect.y + 18))
+    screen.blit(cat_label, (panel_rect.x + 15, panel_rect.y + 12))
     cat_value = info_font.render(category, True, WHITE)
-    screen.blit(cat_value, (panel_rect.x + 18, panel_rect.y + 45))
+    screen.blit(cat_value, (panel_rect.x + 15, panel_rect.y + 35))
 
     # Difficulty
     diff_text = f"Δυσκολία: {difficulty.upper()}"
     diff_surf = small_font.render(diff_text, True, GRAY)
-    screen.blit(diff_surf, (panel_rect.x + 18, panel_rect.y + 80))
+    screen.blit(diff_surf, (panel_rect.x + 15, panel_rect.y + 68))
 
     # Attempts
     attempts_text = f"Λάθη: {wrong_guesses} / {MAX_WRONG}"
     attempts_color = RED if wrong_guesses >= MAX_WRONG - 1 else WHITE
     attempts_surf = info_font.render(attempts_text, True, attempts_color)
-    screen.blit(attempts_surf, (panel_rect.x + 18, panel_rect.y + 105))
+    screen.blit(attempts_surf, (panel_rect.x + 15, panel_rect.y + 92))
 
     # Small bar for remaining attempts
-    bar_x = panel_rect.x + 18
-    bar_y = panel_rect.y + 140
-    bar_w = panel_rect.width - 36
-    bar_h = 20
-    draw_panel(pygame.Rect(bar_x, bar_y, bar_w, bar_h), DARK_GRAY, border_color=None, radius=10)
+    bar_x = panel_rect.x + 15
+    bar_y = panel_rect.y + 125
+    bar_w = panel_rect.width - 30
+    bar_h = 18
+    draw_panel(pygame.Rect(bar_x, bar_y, bar_w, bar_h), DARK_GRAY, border_color=None, radius=9)
     remaining_ratio = max(0, (MAX_WRONG - wrong_guesses) / MAX_WRONG)
     inner_w = int(bar_w * remaining_ratio)
     if inner_w > 0:
         color = GREEN if remaining_ratio > 0.5 else RED
-        draw_panel(pygame.Rect(bar_x, bar_y, inner_w, bar_h), color, border_color=None, radius=10)
+        draw_panel(pygame.Rect(bar_x, bar_y, inner_w, bar_h), color, border_color=None, radius=9)
 
-    # Hint button
-    if not game_over:
-        hint_btn_rect = pygame.Rect(panel_rect.x + 18, panel_rect.y + 170, panel_rect.width - 36, 35)
-        can_use_hint = wrong_guesses + HINT_PENALTY < MAX_WRONG and any(ch.isalpha() and ch not in correct_letters for ch in word)
-        btn_color = MID_BLUE if can_use_hint else DARK_GRAY
-        draw_panel(hint_btn_rect, btn_color, border_color=WHITE, radius=10)
-        hint_text = f"Βοήθεια (H) [{hints_used}]"
-        hint_surf = small_font.render(hint_text, True, WHITE)
-        hint_rect = hint_surf.get_rect(center=hint_btn_rect.center)
-        screen.blit(hint_surf, hint_rect)
-        return hint_btn_rect
     return None
 
+def draw_hint_panel():
+    """Draw hint button panel below status panel"""
+    if game_over:
+        return None
+
+    panel_rect = pygame.Rect(20, 265, 280, 50)
+    can_use_hint = wrong_guesses + HINT_PENALTY < MAX_WRONG and any(ch.isalpha() and ch not in correct_letters for ch in word)
+    btn_color = MID_BLUE if can_use_hint else DARK_GRAY
+    draw_panel(panel_rect, btn_color, border_color=WHITE, border_width=3, radius=12)
+
+    hint_text = f"💡 Βοήθεια (H) [{hints_used}]"
+    hint_surf = info_font.render(hint_text, True, WHITE)
+    hint_rect = hint_surf.get_rect(center=panel_rect.center)
+    screen.blit(hint_surf, hint_rect)
+
+    return panel_rect
+
 def draw_word_panel():
-    panel_rect = pygame.Rect(350, 110, WIDTH - 390, 200)
-    draw_panel(panel_rect, (0, 0, 0, 50), border_color=LIGHT_BLUE)
+    panel_rect = pygame.Rect(320, 95, 660, 155)
+    draw_panel(panel_rect, (0, 0, 0, 60), border_color=LIGHT_BLUE, border_width=3)
 
     # Word - scale font size based on word length
     reveal_all = game_over
@@ -417,38 +423,38 @@ def draw_word_panel():
 
     # Dynamically adjust font size for long words
     test_surface = word_font.render(display_word, True, WHITE)
-    if test_surface.get_width() > panel_rect.width - 40:
+    if test_surface.get_width() > panel_rect.width - 60:
         # Use smaller font for long words
         scaled_font = load_font("Arial", 48, bold=True)
         word_surface = scaled_font.render(display_word, True, WHITE)
         # If still too big, scale down more
-        if word_surface.get_width() > panel_rect.width - 40:
+        if word_surface.get_width() > panel_rect.width - 60:
             scaled_font = load_font("Arial", 36, bold=True)
             word_surface = scaled_font.render(display_word, True, WHITE)
     else:
         word_surface = test_surface
 
-    word_rect = word_surface.get_rect(center=(panel_rect.centerx, panel_rect.centery - 10))
+    word_rect = word_surface.get_rect(center=(panel_rect.centerx, panel_rect.centery - 5))
     screen.blit(word_surface, word_rect)
 
     # Instructions
     if not game_over:
-        instr_text = "Πληκτρολόγησε γράμματα ή κάνε κλικ στα πλήκτρα"
+        instr_text = "Πληκτρολόγησε γράμματα ή κλικ στα πλήκτρα παρακάτω"
         instr_surf = small_font.render(instr_text, True, LIGHT_BLUE)
-        instr_rect = instr_surf.get_rect(center=(panel_rect.centerx, panel_rect.bottom - 25))
+        instr_rect = instr_surf.get_rect(center=(panel_rect.centerx, panel_rect.bottom - 18))
         screen.blit(instr_surf, instr_rect)
 
 def draw_keyboard_panel():
-    panel_rect = pygame.Rect(40, HEIGHT - 195, WIDTH - 80, 145)
-    draw_panel(panel_rect, (0, 0, 0, 50), border_color=LIGHT_BLUE)
+    panel_rect = pygame.Rect(20, 480, WIDTH - 40, 160)
+    draw_panel(panel_rect, (0, 0, 0, 60), border_color=LIGHT_BLUE, border_width=3)
 
     # Draw Greek alphabet as on-screen keyboard
-    margin_x = panel_rect.x + 30
-    margin_y = panel_rect.y + 20
+    margin_x = panel_rect.x + 35
+    margin_y = panel_rect.y + 25
     spacing_x = 45
-    spacing_y = 50
+    spacing_y = 52
     letters_per_row = 12
-    button_size = 38
+    button_size = 40
 
     for i, letter in enumerate(GREEK_ALPHABET):
         row = i // letters_per_row
@@ -462,20 +468,19 @@ def draw_keyboard_panel():
         if letter in correct_letters:
             bg = GREEN
             fg = WHITE
+            border_w = 2
         elif letter in wrong_letters:
             bg = RED
             fg = WHITE
+            border_w = 2
         else:
             bg = MID_BLUE
             fg = WHITE
+            border_w = 3
 
         # Draw button with better styling
         pygame.draw.rect(screen, bg, rect, border_radius=8)
-        if letter not in correct_letters and letter not in wrong_letters:
-            # Add hover effect for unclicked letters
-            pygame.draw.rect(screen, WHITE, rect, width=2, border_radius=8)
-        else:
-            pygame.draw.rect(screen, (200, 200, 200), rect, width=1, border_radius=8)
+        pygame.draw.rect(screen, WHITE, rect, width=border_w, border_radius=8)
 
         txt = keyboard_font.render(letter, True, fg)
         txt_rect = txt.get_rect(center=rect.center)
@@ -487,42 +492,51 @@ def draw_game_over_panel():
     if not game_over:
         return
 
-    panel_rect = pygame.Rect(WIDTH // 2 - 280, HEIGHT // 2 - 100, 560, 220)
-    bg_color = (0, 0, 0, 80)
-    draw_panel(panel_rect, bg_color, border_color=WHITE)
+    # Semi-transparent overlay over entire screen
+    overlay = pygame.Surface((WIDTH, HEIGHT))
+    overlay.set_alpha(120)
+    overlay.fill((0, 0, 0))
+    screen.blit(overlay, (0, 0))
+
+    panel_rect = pygame.Rect(WIDTH // 2 - 300, 200, 600, 240)
+    draw_panel(panel_rect, (10, 20, 40), border_color=WHITE, border_width=4)
 
     if player_won:
-        msg = "ΚΕΡΔΙΣΕΣ! 🎉"
+        msg = "🎉 ΚΕΡΔΙΣΕΣ! 🎉"
         color = GREEN
     else:
-        msg = "ΕΧΑΣΕΣ!"
+        msg = "❌ ΕΧΑΣΕΣ!"
         color = RED
 
-    msg_surf = info_font.render(msg, True, color)
-    msg_rect = msg_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 35))
+    msg_surf = menu_font.render(msg, True, color)
+    msg_rect = msg_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 40))
     screen.blit(msg_surf, msg_rect)
 
     # Show correct word
     word_text = f"Η λέξη ήταν: {word}"
     word_surf = info_font.render(word_text, True, WHITE)
-    word_rect = word_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 70))
+    word_rect = word_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 85))
     screen.blit(word_surf, word_rect)
 
     # Score stats
     stats_text = f"Νίκες: {score['wins']} | Ήττες: {score['losses']} | Σειρά: {score['current_streak']}"
-    stats_surf = small_font.render(stats_text, True, LIGHT_BLUE)
-    stats_rect = stats_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 110))
+    stats_surf = info_font.render(stats_text, True, LIGHT_BLUE)
+    stats_rect = stats_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 125))
     screen.blit(stats_surf, stats_rect)
 
     if hints_used > 0:
-        hint_text = f"Βοήθειες που χρησιμοποιήθηκαν: {hints_used}"
+        hint_text = f"💡 Βοήθειες: {hints_used}"
         hint_surf = small_font.render(hint_text, True, GRAY)
-        hint_rect = hint_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 140))
+        hint_rect = hint_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 160))
         screen.blit(hint_surf, hint_rect)
 
+    # Separator line
+    line_y = panel_rect.y + 185
+    pygame.draw.line(screen, LIGHT_BLUE, (panel_rect.x + 50, line_y), (panel_rect.right - 50, line_y), 2)
+
     restart_text = "ENTER: Ξαναπαίξε | ESC/M: Μενού"
-    restart_surf = small_font.render(restart_text, True, LIGHT_BLUE)
-    restart_rect = restart_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 175))
+    restart_surf = info_font.render(restart_text, True, WHITE)
+    restart_rect = restart_surf.get_rect(center=(panel_rect.centerx, panel_rect.y + 210))
     screen.blit(restart_surf, restart_rect)
 
 def draw_menu():
@@ -726,13 +740,18 @@ while running:
         draw_sky_background()
         draw_title_bar()
 
-        # Left: status panel and gallows
-        hint_btn_rect = draw_status_panel()
-        draw_hangman(base_x=185, base_y=430, wrong=wrong_guesses)
+        # Left side: status panel, hint button, and hangman
+        draw_status_panel()
+        hint_btn_rect = draw_hint_panel()
+        draw_hangman(base_x=160, base_y=445, wrong=wrong_guesses)
 
-        # Center/right: word + keyboard
+        # Right side: word panel
         draw_word_panel()
+
+        # Bottom: keyboard
         keyboard_layout = draw_keyboard_panel()
+
+        # Overlay: game over panel
         draw_game_over_panel()
 
     pygame.display.flip()
