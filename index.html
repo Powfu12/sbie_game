@@ -3,231 +3,404 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Taverna Elaia - A beloved local restaurant in Zakynthos serving authentic Greek cuisine with fresh island ingredients and family recipes passed down through generations.">
-    <meta name="keywords" content="Zakynthos restaurant, Greek taverna, local cuisine, authentic Greek food, Zante dining">
-    <title>Taverna Elaia | Authentic Greek Cuisine in Zakynthos</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="AUREL — Timeless luxury for the discerning few. Handcrafted pieces rooted in heritage and refined by obsession.">
+    <title>AUREL — Maison de Luxe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-overlay"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <span class="preloader-logo">AUREL</span>
+            <div class="preloader-bar"><div class="preloader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">AUREL</div>
+        <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#collections" class="nav-link">Collections</a></li>
+            <li><a href="#atelier" class="nav-link">Atelier</a></li>
+            <li><a href="#heritage" class="nav-link">Heritage</a></li>
+            <li><a href="#journal" class="nav-link">Journal</a></li>
+            <li><a href="#contact" class="nav-link nav-cta">Inquire</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="heroBg"></div>
         <div class="hero-content">
-            <h1 class="restaurant-name">Taverna Elaia</h1>
-            <p class="tagline">A local favorite in Zakynthos since 1987</p>
-            <div class="hero-buttons">
-                <a href="#menu" class="btn btn-primary">View Menu</a>
-                <a href="#contact" class="btn btn-secondary">Reserve a Table</a>
+            <p class="hero-overline reveal">Maison de Luxe · Est. 1924</p>
+            <h1 class="hero-title reveal">
+                <span class="line">Crafted for</span>
+                <span class="line italic">Eternity</span>
+            </h1>
+            <p class="hero-subtitle reveal">Each piece is a singular object of desire — born from<br>rare materials and a century of uncompromising craft.</p>
+            <div class="hero-actions reveal">
+                <a href="#collections" class="btn-primary">Explore Collections</a>
+                <a href="#atelier" class="btn-ghost">Our Atelier</a>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Discover Our Story</span>
-            <div class="arrow-down"></div>
+        <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+            <span>Scroll</span>
         </div>
-    </header>
+        <div class="hero-badge">
+            <svg viewBox="0 0 100 100" class="badge-ring">
+                <path id="badgeText" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
+                <text><textPath href="#badgeText" startOffset="0%">MAISON AUREL · PARIS · SINCE 1924 · </textPath></text>
+            </svg>
+            <div class="badge-center">A</div>
+        </div>
+    </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>Where Island Tradition Meets Family Passion</h2>
-                    <p class="intro">For nearly four decades, our family has welcomed neighbors and travelers to share in the flavors of authentic Zakynthian cuisine.</p>
-                    <p>What began in 1987 as a small taverna by the olive groves has grown into something we're deeply proud of—not through advertisement, but through word of mouth from locals who know where to find the real taste of our island.</p>
-                    <p>Every morning, we source our ingredients from the same farmers and fishermen our family has trusted for generations. Our recipes come from Yiayia Katerina's handwritten notes, unchanged and uncompromising. The olive oil is from our own trees. The feta is made by our neighbor in the hills.</p>
-                    <p class="signature">This is not fusion. This is not trendy. This is home.</p>
+    <!-- Marquee -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <span>Haute Couture</span><span class="dot">·</span>
+            <span>Rare Materials</span><span class="dot">·</span>
+            <span>Handcrafted</span><span class="dot">·</span>
+            <span>Timeless Design</span><span class="dot">·</span>
+            <span>Paris · London · New York</span><span class="dot">·</span>
+            <span>Haute Couture</span><span class="dot">·</span>
+            <span>Rare Materials</span><span class="dot">·</span>
+            <span>Handcrafted</span><span class="dot">·</span>
+            <span>Timeless Design</span><span class="dot">·</span>
+            <span>Paris · London · New York</span><span class="dot">·</span>
+        </div>
+    </div>
+
+    <!-- Collections -->
+    <section class="collections" id="collections">
+        <div class="section-header">
+            <p class="section-label reveal">The Collections</p>
+            <h2 class="section-title reveal">Objects of Singular<br><em>Desire</em></h2>
+        </div>
+        <div class="collections-grid">
+
+            <article class="collection-card large reveal" data-delay="0">
+                <div class="card-image">
+                    <div class="card-visual" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+                        <div class="card-monogram">I</div>
+                    </div>
+                    <div class="card-overlay">
+                        <a href="#" class="card-explore">Explore →</a>
+                    </div>
                 </div>
-                <div class="about-image">
-                    <div class="image-placeholder" style="background: linear-gradient(135deg, #2d5f3f 0%, #1a4d2e 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; text-align: center; padding: 20px;">
-                        [Family photo in taverna kitchen or olive grove setting]
+                <div class="card-info">
+                    <span class="card-season">SS 2026</span>
+                    <h3 class="card-name">Ichor</h3>
+                    <p class="card-desc">A meditation on celestial gold — wearable sculpture for those who move between worlds.</p>
+                </div>
+            </article>
+
+            <article class="collection-card reveal" data-delay="100">
+                <div class="card-image">
+                    <div class="card-visual" style="background: linear-gradient(160deg, #2d1b1b 0%, #5c3317 100%);">
+                        <div class="card-monogram">N</div>
+                    </div>
+                    <div class="card-overlay">
+                        <a href="#" class="card-explore">Explore →</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <span class="card-season">AW 2025</span>
+                    <h3 class="card-name">Nocturn</h3>
+                    <p class="card-desc">Deep amber and smoldering velvet — a collection made for the long night.</p>
+                </div>
+            </article>
+
+            <article class="collection-card reveal" data-delay="200">
+                <div class="card-image">
+                    <div class="card-visual" style="background: linear-gradient(160deg, #0d2818 0%, #1e4d2b 100%);">
+                        <div class="card-monogram">V</div>
+                    </div>
+                    <div class="card-overlay">
+                        <a href="#" class="card-explore">Explore →</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <span class="card-season">Resort 2025</span>
+                    <h3 class="card-name">Verdant</h3>
+                    <p class="card-desc">The forest floor and the Milanese runway — nature as the ultimate luxury.</p>
+                </div>
+            </article>
+
+            <article class="collection-card reveal" data-delay="300">
+                <div class="card-image">
+                    <div class="card-visual" style="background: linear-gradient(160deg, #1a1a1a 0%, #3a3a3a 100%);">
+                        <div class="card-monogram">O</div>
+                    </div>
+                    <div class="card-overlay">
+                        <a href="#" class="card-explore">Explore →</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <span class="card-season">Archive</span>
+                    <h3 class="card-name">Obsidian</h3>
+                    <p class="card-desc">Our foundational collection. Absolute black, absolute silence, absolute form.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Feature Banner -->
+    <div class="feature-banner">
+        <div class="feature-banner-bg"></div>
+        <div class="feature-banner-content">
+            <p class="feature-overline reveal">Limited Edition</p>
+            <h2 class="feature-title reveal">"The <em>Vanitas</em> Bag"</h2>
+            <p class="feature-text reveal">Hand-stitched over 140 hours from a single hide of Himalayan crocodile. Only nine will ever exist.</p>
+            <a href="#contact" class="btn-primary reveal">Request Private Viewing</a>
+        </div>
+    </div>
+
+    <!-- Atelier -->
+    <section class="atelier" id="atelier">
+        <div class="atelier-inner">
+            <div class="atelier-text">
+                <p class="section-label reveal">The Atelier</p>
+                <h2 class="section-title reveal">One hundred hours<br>of <em>silent craft</em></h2>
+                <p class="atelier-body reveal">Our Paris atelier on Rue du Faubourg Saint-Honoré has occupied the same sunlit floors since 1924. Twelve artisans — each with over twenty years of experience — work in absolute silence. No deadlines. No shortcuts. Only the piece and the hands that make it.</p>
+                <p class="atelier-body reveal">Every thread is hand-knotted. Every clasp is cast in 18-carat gold. Every lining is cut from silk loomed within fifty kilometers of the atelier.</p>
+                <div class="atelier-stats reveal">
+                    <div class="stat">
+                        <span class="stat-number" data-target="140">0</span><span class="stat-unit">hrs</span>
+                        <p class="stat-label">per piece</p>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="12">0</span>
+                        <p class="stat-label">master artisans</p>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="100">0</span><span class="stat-unit">yr</span>
+                        <p class="stat-label">of heritage</p>
+                    </div>
+                </div>
+            </div>
+            <div class="atelier-visual reveal">
+                <div class="atelier-image-main">
+                    <div class="atelier-img-bg" style="background: linear-gradient(150deg, #1c1208 0%, #3d2b1f 60%, #5c3d28 100%);">
+                        <div class="atelier-monogram">A</div>
+                    </div>
+                </div>
+                <div class="atelier-image-small">
+                    <div class="atelier-img-bg" style="background: linear-gradient(150deg, #0a0a0a 0%, #2a1a10 100%);">
+                        <span style="color: var(--gold); font-family: var(--font-serif); font-size: 1rem; letter-spacing: 0.2em;">DETAIL</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Signature Dishes Section -->
-    <section class="dishes" id="menu">
-        <div class="container">
-            <h2 class="section-title">Signature Dishes</h2>
-            <p class="section-subtitle">Prepared the way they've been made on this island for centuries</p>
-
-            <div class="dishes-grid">
-                <div class="dish-card">
-                    <div class="dish-image">
-                        <div class="image-placeholder" style="background: linear-gradient(135deg, #e67e22 0%, #d97729 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; text-align: center; padding: 20px;">
-                            [Moussaka with golden crust]
-                        </div>
-                    </div>
-                    <div class="dish-content">
-                        <h3>Moussaka Elaia</h3>
-                        <p>Layers of tender eggplant, slow-cooked lamb, and béchamel made with our family's secret touch. Baked until golden in our wood-fired oven.</p>
+    <!-- Heritage -->
+    <section class="heritage" id="heritage">
+        <div class="heritage-timeline">
+            <div class="section-header">
+                <p class="section-label reveal">A Century of Excellence</p>
+                <h2 class="section-title reveal">Our <em>Heritage</em></h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal" data-delay="0">
+                    <div class="timeline-year">1924</div>
+                    <div class="timeline-content">
+                        <h3>The Founding</h3>
+                        <p>Henri Aurel opens a small leather workshop on Rue du Faubourg Saint-Honoré, serving Paris's most discerning private clients.</p>
                     </div>
                 </div>
-
-                <div class="dish-card">
-                    <div class="dish-image">
-                        <div class="image-placeholder" style="background: linear-gradient(135deg, #2d5f3f 0%, #1a4d2e 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; text-align: center; padding: 20px;">
-                            [Fresh grilled octopus]
-                        </div>
-                    </div>
-                    <div class="dish-content">
-                        <h3>Htapodi Psito</h3>
-                        <p>Octopus caught that morning from the Ionian Sea, chargrilled to perfection and dressed simply with our estate olive oil and fresh lemon.</p>
+                <div class="timeline-item reveal" data-delay="100">
+                    <div class="timeline-year">1952</div>
+                    <div class="timeline-content">
+                        <h3>The Golden Era</h3>
+                        <p>The Maison dresses three European royal families and debuts its first ready-to-wear line at Paris Fashion Week.</p>
                     </div>
                 </div>
-
-                <div class="dish-card">
-                    <div class="dish-image">
-                        <div class="image-placeholder" style="background: linear-gradient(135deg, #f4d03f 0%, #e8c547 100%); display: flex; align-items: center; justify-content: center; color: #2c3e50; font-size: 13px; text-align: center; padding: 20px;">
-                            [Lamb kleftiko in clay pot]
-                        </div>
-                    </div>
-                    <div class="dish-content">
-                        <h3>Kleftiko Arnaki</h3>
-                        <p>Zakynthian lamb slow-roasted for seven hours with wild herbs from the mountain slopes. Served in traditional clay pots, sealed and brought to your table.</p>
+                <div class="timeline-item reveal" data-delay="200">
+                    <div class="timeline-year">1978</div>
+                    <div class="timeline-content">
+                        <h3>Global Recognition</h3>
+                        <p>AUREL opens its first international salon in London's Mayfair, cementing its position among the world's preeminent luxury houses.</p>
                     </div>
                 </div>
-
-                <div class="dish-card">
-                    <div class="dish-image">
-                        <div class="image-placeholder" style="background: linear-gradient(135deg, #e67e22 0%, #d97729 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; text-align: center; padding: 20px;">
-                            [Greek salad close-up]
-                        </div>
-                    </div>
-                    <div class="dish-content">
-                        <h3>Horiatiki Salata</h3>
-                        <p>The village salad as it should be: sun-ripened tomatoes, crisp cucumber, Kalamata olives, and thick slabs of barrel-aged feta. Nothing more, nothing less.</p>
+                <div class="timeline-item reveal" data-delay="300">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3>A Century Celebrated</h3>
+                        <p>One hundred years of uncompromised craft. A centennial collection that looks backward and forward — simultaneously ancient and radical.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Locals Love Us -->
-    <section class="trust">
-        <div class="container">
-            <h2 class="section-title">Why Locals Bring Their Families Here</h2>
-
-            <div class="trust-grid">
-                <div class="trust-card">
-                    <div class="trust-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2d5f3f" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3>Island-Fresh Ingredients</h3>
-                    <p>We buy from the same fishermen and farmers who supply our own kitchens at home. No shortcuts, no frozen imports. Just what the island gives us each day.</p>
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="testimonials-inner">
+            <p class="section-label reveal" style="text-align:center;">What They Say</p>
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial active">
+                    <blockquote>"AUREL pieces don't follow fashion. They precede it — and then outlive it entirely."</blockquote>
+                    <cite>— Valentina Rossi, Style Editor, Vogue Italia</cite>
                 </div>
-
-                <div class="trust-card">
-                    <div class="trust-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </div>
-                    <h3>Three Generations, One Kitchen</h3>
-                    <p>Yiayia Katerina still makes the pastries every morning. Her recipes, her standards, her spirit in every dish. This is family cooking, not restaurant cooking.</p>
+                <div class="testimonial">
+                    <blockquote>"There is simply no other house that achieves this level of restraint and intensity simultaneously."</blockquote>
+                    <cite>— James Ellroy, Collector, London</cite>
                 </div>
-
-                <div class="trust-card">
-                    <div class="trust-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f4d03f" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                        </svg>
-                    </div>
-                    <h3>The Real Zakynthos</h3>
-                    <p>Nestled among olive groves away from the tourist strips, our taverna is where locals celebrate name days, engagements, and Sunday afternoons with their children.</p>
+                <div class="testimonial">
+                    <blockquote>"Owning an AUREL piece is to understand that luxury is not loud. It is the silence between notes."</blockquote>
+                    <cite>— Naomi Chen, Chairwoman, Modern Art Foundation</cite>
                 </div>
+            </div>
+            <div class="testimonial-dots" id="testimonialDots">
+                <button class="dot-btn active" data-index="0"></button>
+                <button class="dot-btn" data-index="1"></button>
+                <button class="dot-btn" data-index="2"></button>
             </div>
         </div>
     </section>
 
-    <!-- Location Section -->
-    <section class="location" id="location">
-        <div class="container">
-            <div class="location-content">
-                <div class="location-info">
-                    <h2>Find Us Among the Olive Trees</h2>
-                    <div class="address">
-                        <h3>Address</h3>
-                        <p>
-                            Taverna Elaia<br>
-                            Kampi Village Road<br>
-                            Zakynthos 29100<br>
-                            Greece
-                        </p>
-                    </div>
-                    <div class="directions">
-                        <p class="note">Located 15 minutes from Zakynthos Town, along the western coast road. Look for the hand-painted sign near the old stone chapel.</p>
-                    </div>
+    <!-- Journal -->
+    <section class="journal" id="journal">
+        <div class="section-header">
+            <p class="section-label reveal">The Journal</p>
+            <h2 class="section-title reveal">From the <em>Maison</em></h2>
+        </div>
+        <div class="journal-grid">
+            <article class="journal-card reveal" data-delay="0">
+                <div class="journal-image" style="background: linear-gradient(135deg, #1a1a2e, #0f3460);"></div>
+                <div class="journal-content">
+                    <span class="journal-category">Craft</span>
+                    <h3>The Last Thread-Knotters of Rue Saint-Honoré</h3>
+                    <p>Inside the shrinking world of artisanal leather-work and the hands that refuse to give way to machines.</p>
+                    <a href="#" class="journal-link">Read More →</a>
                 </div>
-                <div class="location-map">
-                    <div class="map-placeholder">
-                        <div style="background: #e8f5e9; height: 100%; display: flex; align-items: center; justify-content: center; color: #2d5f3f; font-size: 14px; border: 2px solid #2d5f3f; border-radius: 8px;">
-                            [Google Maps embed:<br>Kampi Village, Zakynthos]
-                        </div>
-                    </div>
+            </article>
+            <article class="journal-card reveal" data-delay="100">
+                <div class="journal-image" style="background: linear-gradient(135deg, #2d1b1b, #5c3317);"></div>
+                <div class="journal-content">
+                    <span class="journal-category">Culture</span>
+                    <h3>Gold in the Age of Noise</h3>
+                    <p>Why silence is the most radical gesture a luxury house can make in the 21st century.</p>
+                    <a href="#" class="journal-link">Read More →</a>
                 </div>
-            </div>
+            </article>
+            <article class="journal-card reveal" data-delay="200">
+                <div class="journal-image" style="background: linear-gradient(135deg, #0d2818, #1e4d2b);"></div>
+                <div class="journal-content">
+                    <span class="journal-category">Materials</span>
+                    <h3>Sourcing the Unreachable: Himalayan Crocodile</h3>
+                    <p>A three-year journey to acquire nine hides from the world's most protected source.</p>
+                    <a href="#" class="journal-link">Read More →</a>
+                </div>
+            </article>
         </div>
     </section>
 
-    <!-- Reservation CTA -->
-    <section class="cta" id="contact">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Join Us for Dinner Tonight</h2>
-                <p>Reservations recommended, especially during sunset hours</p>
-                <div class="cta-buttons">
-                    <a href="tel:+302695012345" class="btn btn-primary">Call to Reserve: +30 26950 12345</a>
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="contact-inner">
+            <div class="contact-text">
+                <p class="section-label reveal">Private Client Services</p>
+                <h2 class="section-title reveal">Begin a<br><em>Conversation</em></h2>
+                <p class="contact-body reveal">Our private client advisors are available by appointment in Paris, London, and New York. Every inquiry is handled personally and in confidence.</p>
+                <div class="contact-details reveal">
+                    <div class="contact-item">
+                        <span class="contact-label">Paris Salon</span>
+                        <span>24 Rue du Faubourg Saint-Honoré, 75008</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">London</span>
+                        <span>12 Mount Street, Mayfair, W1K 2TN</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">New York</span>
+                        <span>740 Fifth Avenue, New York, NY 10019</span>
+                    </div>
                 </div>
-                <p class="walk-in-note">Walk-ins always welcome when we have space</p>
             </div>
+            <form class="contact-form reveal" id="contactForm" novalidate>
+                <div class="form-group">
+                    <input type="text" id="name" name="name" required placeholder=" ">
+                    <label for="name">Full Name</label>
+                    <span class="form-line"></span>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" required placeholder=" ">
+                    <label for="email">Email Address</label>
+                    <span class="form-line"></span>
+                </div>
+                <div class="form-group">
+                    <select id="interest" name="interest">
+                        <option value="" disabled selected></option>
+                        <option value="collection">New Collection</option>
+                        <option value="bespoke">Bespoke Commission</option>
+                        <option value="vanitas">Vanitas Bag</option>
+                        <option value="archive">Archive Pieces</option>
+                        <option value="other">General Inquiry</option>
+                    </select>
+                    <label for="interest">Area of Interest</label>
+                    <span class="form-line"></span>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+                    <label for="message">Your Message</label>
+                    <span class="form-line"></span>
+                </div>
+                <button type="submit" class="btn-primary form-submit">Send Inquiry</button>
+                <p class="form-note">All communications are strictly confidential.</p>
+            </form>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Hours</h4>
-                    <p>Tuesday – Sunday<br>
-                    Lunch: 12:00 – 15:30<br>
-                    Dinner: 18:00 – 23:00</p>
-                    <p class="closed">Closed Mondays</p>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Taverna Elaia</h4>
-                    <p class="footer-tagline">Authentic Zakynthian cuisine<br>since 1987</p>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Follow Our Story</h4>
-                    <a href="https://instagram.com/tavernaelaia" class="social-link" target="_blank" rel="noopener">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                        </svg>
-                        <span>@tavernaelaia</span>
-                    </a>
-                </div>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">AUREL</div>
+                <p class="footer-tagline">Maison de Luxe · Paris · Est. 1924</p>
             </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Taverna Elaia. All rights reserved.</p>
+            <nav class="footer-nav">
+                <div class="footer-nav-col">
+                    <h4>Maison</h4>
+                    <a href="#collections">Collections</a>
+                    <a href="#atelier">Atelier</a>
+                    <a href="#heritage">Heritage</a>
+                    <a href="#journal">Journal</a>
+                </div>
+                <div class="footer-nav-col">
+                    <h4>Client</h4>
+                    <a href="#contact">Private Services</a>
+                    <a href="#contact">Bespoke Orders</a>
+                    <a href="#contact">Appointments</a>
+                </div>
+                <div class="footer-nav-col">
+                    <h4>Follow</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">WeChat</a>
+                </div>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AUREL. All rights reserved. Maison de Luxe, Paris.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy</a>
+                <a href="#">Legal</a>
+                <a href="#">Cookies</a>
             </div>
         </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
